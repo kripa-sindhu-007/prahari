@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif, JetBrains_Mono, Noto_Sans_Devanagari } from "next/font/google";
+import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/lib/site";
 
@@ -24,9 +25,12 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const deva = Noto_Sans_Devanagari({
-  subsets: ["devanagari"],
-  weight: ["400", "500"],
+// Self-hosted from npm rather than fetched from Google at build time: Google
+// serves this variable font as one file for every weight, and next/font's
+// Google loader failed on it twice in a row on Vercel production builds.
+const deva = localFont({
+  src: "../node_modules/@fontsource-variable/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-wght-normal.woff2",
+  weight: "100 900",
   variable: "--font-deva",
   display: "swap",
 });
