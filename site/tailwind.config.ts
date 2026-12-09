@@ -8,78 +8,76 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Sentinel dark palette — deep slate base, green = pass, red = refuse.
-        bg: {
-          DEFAULT: "#0B1120",   // page base (just above pure black, no OLED smear)
-          soft: "#0F172A",      // raised base
+        // Sandstone Teal — sun-baked stone ground, deep ink, one teal accent.
+        // Red and green are reserved for the product's own states (blocked /
+        // passed), so the brand accent is deliberately neither.
+        ground: {
+          DEFAULT: "#F6F2EA", // page base
+          tint: "#F0EBE1", // quieter panels (hero side columns)
         },
         surface: {
-          DEFAULT: "#111A2E",   // cards / terminal body
-          soft: "#0D1526",      // terminal chrome / insets
-          raised: "#16223A",    // hover / elevated
+          DEFAULT: "#FFFDF8", // cards
+          raised: "#FFFFFF", // lifted elements, inputs
         },
         line: {
-          DEFAULT: "#1E2A44",   // hairline borders
-          soft: "#182338",
-          strong: "#2C3A5A",
+          DEFAULT: "#E6DFD2", // hairlines
+          soft: "#EDE7DC",
+          strong: "#D6CDBD",
         },
         ink: {
-          DEFAULT: "#F1F5F9",   // primary text
-          soft: "#CBD5E1",      // secondary text
-          muted: "#8595AD",     // tertiary / captions
-          faint: "#5A6B87",     // comments in code
+          DEFAULT: "#1F2421", // primary text
+          soft: "#3A3F3C", // secondary text
+          muted: "#55595A", // captions (6:1 on ground)
+        },
+        accent: {
+          DEFAULT: "#0E7490", // teal — links, emphasis, the gate's lamp
+          soft: "#E3F1F4", // accent tint
+          bright: "#5CC8DE", // accent on dark surfaces
+        },
+        night: {
+          DEFAULT: "#1F2421", // dark band (ink as a surface)
+          deep: "#151917", // terminal body on the dark band
+          line: "#343A36",
+          text: "#F6F2EA",
+          muted: "#B9B4AA",
         },
         pass: {
-          DEFAULT: "#22C55E",   // validated / go
-          soft: "#4ADE80",
-          dim: "#16351f",       // pass surface tint
+          DEFAULT: "#15803D",
+          tint: "#DCFCE7",
+          wash: "#F0FDF4",
+          bright: "#4ADE80",
         },
         fail: {
-          DEFAULT: "#F26060",   // boot failure
-          soft: "#F87171",
-          dim: "#3a1a1f",       // fail surface tint
-        },
-        warn: {
-          DEFAULT: "#F5B84B",   // secrets / defaults note
-        },
-        beam: {
-          DEFAULT: "#38BDF8",   // sentinel accent (watchtower beam)
+          DEFAULT: "#B91C1C",
+          deep: "#991B1B",
+          tint: "#FEE2E2",
+          wash: "#FEF2F2",
+          edge: "#F2B8B5",
+          bright: "#F87171",
         },
       },
       fontFamily: {
-        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
         sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
-      },
-      borderRadius: {
-        xl: "0.875rem",
-        "2xl": "1.125rem",
+        serif: ["var(--font-serif)", "ui-serif", "Georgia", "serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        deva: ["var(--font-deva)", "var(--font-sans)", "sans-serif"],
       },
       maxWidth: {
-        content: "72rem",
+        content: "70rem",
       },
       boxShadow: {
-        card: "0 1px 0 0 rgba(255,255,255,0.03) inset, 0 20px 40px -24px rgba(0,0,0,0.8)",
-        glow: "0 0 0 1px rgba(56,189,248,0.15), 0 0 60px -12px rgba(56,189,248,0.35)",
-        passglow: "0 0 0 1px rgba(34,197,94,0.25), 0 0 50px -10px rgba(34,197,94,0.4)",
+        card: "0 24px 60px -20px rgba(31,36,33,0.14)",
+        lift: "-14px 0 28px -14px rgba(31,36,33,0.30), 14px 0 28px -14px rgba(31,36,33,0.30)",
+        "lift-top": "0 -12px 30px -12px rgba(31,36,33,0.40)",
       },
       keyframes: {
         "fade-up": {
           "0%": { opacity: "0", transform: "translateY(12px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
-        "cursor-blink": {
-          "0%, 49%": { opacity: "1" },
-          "50%, 100%": { opacity: "0" },
-        },
-        "beam-drift": {
-          "0%, 100%": { transform: "translate(0,0)", opacity: "0.5" },
-          "50%": { transform: "translate(30px,-20px)", opacity: "0.8" },
-        },
       },
       animation: {
-        "fade-up": "fade-up 0.5s cubic-bezier(0.16,1,0.3,1) both",
-        "cursor-blink": "cursor-blink 1.1s step-end infinite",
-        "beam-drift": "beam-drift 14s ease-in-out infinite",
+        "fade-up": "fade-up 0.6s cubic-bezier(0.16,1,0.3,1) both",
       },
     },
   },

@@ -1,56 +1,40 @@
-import { CodeBlock } from "./code-block";
-import { SectionHeading } from "./ui";
-import { cliCommands } from "@/lib/site";
-
-const envExample = `# Postgres connection string
-# (required, string)
-DATABASE_URL=
-
-# (has default, port)
-PORT=3000
-
-# (required, secret, string)
-STRIPE_KEY=
-`;
+import { Headline } from "./ui";
 
 export function SectionCli() {
   return (
-    <section id="cli" className="border-t border-line/50 py-20 sm:py-24">
-      <div className="container-content">
-        <SectionHeading
-          eyebrow="The CLI nobody else has"
-          title="Your .env.example can never drift again"
-          intro="The schema is the single source of truth. Generate the example file from it, and wire drift detection into CI so a stale template becomes a failing check — not a lost afternoon for the next person who clones the repo."
-        />
-
-        <div className="mt-12 grid gap-8 lg:grid-cols-2 lg:gap-12">
-          <ul className="space-y-3">
-            {cliCommands.map((c) => (
-              <li
-                key={c.cmd}
-                className="flex flex-col gap-1.5 rounded-xl border border-line bg-surface/50 p-4 transition-colors hover:border-beam/30"
-              >
-                <code className="font-mono text-sm text-pass">
-                  <span className="text-ink-muted">$ </span>
-                  {c.cmd}
-                </code>
-                <span className="text-sm text-ink-muted">{c.blurb}</span>
-              </li>
-            ))}
-          </ul>
-
-          <div>
-            <p className="mb-3 font-mono text-xs uppercase tracking-wider text-ink-muted">
-              prahari example →
-            </p>
-            <CodeBlock code={envExample} label=".env.example" />
-            <p className="mt-4 text-sm leading-relaxed text-ink-muted">
-              Descriptions become comments. Types and flags are annotated. Run{" "}
-              <code className="font-mono text-ink-soft">prahari sync</code> in CI and drift fails the
-              build.
-            </p>
-          </div>
+    <section id="cli" className="scroll-mt-16 bg-night py-24 text-night-text sm:py-32">
+      <div className="container-content flex flex-wrap items-center gap-14">
+        <div className="min-w-0 flex-[1_1_380px]">
+          <p className="font-mono text-[13px] uppercase tracking-[0.08em] text-night-muted">prahari sync</p>
+          <Headline
+            lead="Your .env.example can"
+            accent="never lie again."
+            accentClassName="text-accent-bright"
+            className="mt-4 text-[clamp(40px,5vw,60px)]"
+          />
+          <p className="mt-6 text-lg leading-relaxed text-night-muted">
+            Add one line to CI. When someone adds a variable to the schema and forgets the template, the
+            build fails instead of the next person&rsquo;s afternoon.
+          </p>
         </div>
+
+        <figure className="min-w-0 flex-[1_1_460px] rounded-2xl border border-night-line bg-night-deep p-7 sm:p-8">
+          <figcaption className="sr-only">Output of prahari sync when .env.example has drifted</figcaption>
+          <pre className="overflow-x-auto font-mono text-sm leading-[1.8]">
+            <span className="text-night-muted">$</span> prahari sync{"\n"}
+            <span className="text-fail-bright">✗</span> .env.example has drifted from your schema:{"\n\n"}
+            {"  "}
+            <span className="text-pass-bright">+</span> DB_URL{"   "}
+            <span className="text-night-muted">in schema, missing from file</span>
+            {"\n  "}
+            <span className="text-fail-bright">-</span> OLD_KEY{"  "}
+            <span className="text-night-muted">in file, not in schema</span>
+            {"\n\n"}
+            <span className="text-night-muted">Run `prahari example` to regenerate.</span>
+            {"\n"}
+            <span className="text-night-muted">exit 1</span>
+          </pre>
+        </figure>
       </div>
     </section>
   );

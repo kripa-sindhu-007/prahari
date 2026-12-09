@@ -1,41 +1,46 @@
-export function Logo({ className = "h-7 w-7" }: { className?: string }) {
-  // A sentinel's shield with a watch-beam notch — the gate that config must pass.
+/**
+ * The torana mark — the gateway arch where the prahari (प्रहरी) stands guard.
+ * Two pillars and a curved lintel are the schema; the dot is config passing
+ * through. One stroke weight on a 32-unit grid, so it holds at 16px.
+ */
+export function Logo({
+  className = "h-7 w-7",
+  ink = "currentColor",
+  dot = "#0E7490",
+}: {
+  className?: string;
+  ink?: string;
+  dot?: string;
+}) {
   return (
     <svg
       className={className}
       viewBox="0 0 32 32"
       fill="none"
+      stroke={ink}
+      strokeWidth={2.25}
+      strokeLinecap="round"
       aria-hidden
       xmlns="http://www.w3.org/2000/svg"
     >
-      <path
-        d="M16 2.5 27 6.5v9c0 7.2-4.7 12.4-11 14.9C9.7 27.9 5 22.7 5 15.5v-9L16 2.5Z"
-        fill="url(#prahari-shield)"
-        stroke="rgba(34,197,94,0.5)"
-        strokeWidth="1.2"
-      />
-      <path
-        d="m11 16.2 3.4 3.4L21.5 12"
-        stroke="#22C55E"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <defs>
-        <linearGradient id="prahari-shield" x1="5" y1="2.5" x2="27" y2="30.4" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#16223A" />
-          <stop offset="1" stopColor="#0D1526" />
-        </linearGradient>
-      </defs>
+      <path d="M3 9.5C10 6.5 22 6.5 29 9.5" />
+      <path d="M8 13.5H24" />
+      <path d="M9 8V28M23 8V28" />
+      <circle cx="16" cy="21" r="2.25" fill={dot} stroke="none" />
     </svg>
   );
 }
 
-export function Wordmark() {
+export function Wordmark({ withName = true }: { withName?: boolean }) {
   return (
-    <span className="flex items-center gap-2.5">
+    <span className="flex items-center gap-2.5 text-ink">
       <Logo />
-      <span className="font-mono text-lg font-semibold tracking-tight text-ink">prahari</span>
+      <span className="font-serif text-[26px] leading-none">prahari</span>
+      {withName && (
+        <span className="font-deva text-sm text-ink-muted" lang="hi">
+          प्रहरी
+        </span>
+      )}
     </span>
   );
 }

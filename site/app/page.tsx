@@ -1,10 +1,8 @@
 import { SiteNav } from "@/components/site-nav";
 import { Hero } from "@/components/hero";
-import { SectionProblem } from "@/components/section-problem";
-import { SectionFeatures } from "@/components/section-features";
+import { SectionCompare } from "@/components/section-compare";
 import { SectionCli } from "@/components/section-cli";
-import { SectionValidators } from "@/components/section-validators";
-import { SectionTesting } from "@/components/section-testing";
+import { SectionSchema } from "@/components/section-schema";
 import { SectionCta } from "@/components/section-cta";
 import { SiteFooter } from "@/components/site-footer";
 
@@ -14,11 +12,9 @@ export default function Home() {
       <SiteNav />
       <main>
         <Hero />
-        <SectionProblem />
-        <SectionFeatures />
+        <SectionCompare />
         <SectionCli />
-        <SectionValidators />
-        <SectionTesting />
+        <SectionSchema />
         <SectionCta />
       </main>
       <SiteFooter />
