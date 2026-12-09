@@ -25,15 +25,15 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0B0F14",
+          background: "#F6F2EA",
           padding: "72px 80px",
           fontFamily: "sans-serif",
         }}
       >
         {/* Wordmark + the Devanagari the name comes from */}
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div style={{ fontSize: 44, fontWeight: 700, color: "#E6EDF3" }}>prahari</div>
-          <div style={{ fontSize: 34, color: "#22C55E" }}>प्रहरी</div>
+          <div style={{ fontSize: 44, fontWeight: 700, color: "#1F2421" }}>prahari</div>
+          <div style={{ fontSize: 34, color: "#0E7490" }}>प्रहरी</div>
         </div>
 
         {/* Satori requires an explicit display on any element with more than
@@ -45,7 +45,7 @@ export default function OpengraphImage() {
               flexDirection: "column",
               fontSize: 62,
               fontWeight: 700,
-              color: "#E6EDF3",
+              color: "#1F2421",
               letterSpacing: "-0.02em",
             }}
           >
@@ -57,12 +57,12 @@ export default function OpengraphImage() {
               display: "flex",
               flexDirection: "column",
               fontSize: 30,
-              color: "#8B949E",
+              color: "#55595A",
             }}
           >
             <div style={{ display: "flex" }}>Validated at boot. And a CLI that stops your</div>
             <div style={{ display: "flex", gap: 10 }}>
-              <span style={{ color: "#22C55E" }}>.env.example</span>
+              <span style={{ color: "#0E7490" }}>.env.example</span>
               <span>from ever drifting again.</span>
             </div>
           </div>
@@ -75,8 +75,8 @@ export default function OpengraphImage() {
               style={{
                 display: "flex",
                 fontSize: 24,
-                color: "#8B949E",
-                border: "1px solid #1F2933",
+                color: "#55595A",
+                border: "1px solid #D6CDBD",
                 borderRadius: 999,
                 padding: "10px 22px",
               }}

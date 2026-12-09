@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy } from "lucide-react";
 
 export function CopyCommand({
   command,
@@ -24,23 +23,16 @@ export function CopyCommand({
 
   return (
     <div
-      className={`inline-flex items-center gap-3 rounded-xl border border-line-strong bg-surface-soft px-4 py-3 font-mono text-sm shadow-card ${className}`}
+      className={`inline-flex items-center gap-4 rounded-full border border-line bg-surface-raised py-1.5 pl-6 pr-1.5 font-mono text-[15px] ${className}`}
     >
-      <span className="select-none text-pass" aria-hidden>
-        $
-      </span>
       <code className="text-ink">{command}</code>
       <button
         type="button"
         onClick={copy}
-        aria-label={copied ? "Copied" : "Copy install command"}
-        className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-surface-raised hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-beam/70"
+        aria-label={copied ? "Copied" : `Copy “${command}”`}
+        className="min-h-[44px] min-w-[84px] rounded-full bg-ink px-5 font-sans text-sm font-medium text-ground transition-colors hover:bg-ink-soft"
       >
-        {copied ? (
-          <Check className="h-4 w-4 text-pass" strokeWidth={2.5} />
-        ) : (
-          <Copy className="h-4 w-4" strokeWidth={2} />
-        )}
+        <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
       </button>
     </div>
   );
